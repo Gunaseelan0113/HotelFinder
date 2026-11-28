@@ -37,6 +37,9 @@ function App() {
     (state) => state.hotels
   );
 
+  // Backend URL
+  const BACKEND_URL = 'https://hotelfinder-l929.onrender.com';
+
   useEffect(() => {
     dispatch(fetchHotels());
   }, [dispatch]);
@@ -213,11 +216,15 @@ function App() {
                         <img
                           src={
                             hotel.image
-                              ? `http://localhost:5000${hotel.image}`
+                              ? `${BACKEND_URL}${hotel.image}`
                               : 'https://placehold.co/600x400?text=Hotel+Image'
                           }
                           alt={hotel.title}
                           className="hotel-image"
+                          onError={(e) => {
+                            e.currentTarget.src =
+                              'https://placehold.co/600x400?text=Image+Not+Available';
+                          }}
                         />
 
                         <h3>{hotel.title}</h3>
