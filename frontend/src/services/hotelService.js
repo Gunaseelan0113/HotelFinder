@@ -1,7 +1,7 @@
 
 import axios from 'axios';
 
-const API_URL = 'http://localhost:5000/api/hotels';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/hotels';
 
 // Get all hotels
 export const getHotels = async () => {
@@ -26,4 +26,3 @@ export const deleteHotel = async (id) => {
     const response = await axios.delete(`${API_URL}/${id}`);
     return response.data;
 };
-
