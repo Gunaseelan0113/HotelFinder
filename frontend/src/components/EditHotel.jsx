@@ -1,6 +1,8 @@
 
 import { useState, useEffect } from 'react';
 
+const BACKEND_URL = 'https://hotelfinder-l929.onrender.com';
+
 function EditHotel({ hotel, onCancel, onSave }) {
   const [formData, setFormData] = useState({
     title: hotel.title,
@@ -12,7 +14,7 @@ function EditHotel({ hotel, onCancel, onSave }) {
   });
 
   const [imagePreview, setImagePreview] = useState(
-    hotel.image ? `http://localhost:5000${hotel.image}` : null
+    hotel.image ? `${BACKEND_URL}${hotel.image}` : null
   );
 
   useEffect(() => {
@@ -50,9 +52,16 @@ function EditHotel({ hotel, onCancel, onSave }) {
         }
       }
 
-      setFormData(prev => ({ ...prev, image: file }));
+      setFormData(prev => ({
+        ...prev,
+        image: file
+      }));
+
     } else {
-      setFormData(prev => ({ ...prev, [name]: value }));
+      setFormData(prev => ({
+        ...prev,
+        [name]: value
+      }));
     }
   };
 
@@ -165,12 +174,17 @@ function EditHotel({ hotel, onCancel, onSave }) {
         {imagePreview && (
           <div className="image-preview">
             <p>Image Preview:</p>
-            <img src={imagePreview} alt="Hotel preview" />
+            <img
+              src={imagePreview}
+              alt="Hotel preview"
+            />
           </div>
         )}
 
         <button type="submit">Update Hotel</button>
-        <button type="button" onClick={onCancel}>Cancel</button>
+        <button type="button" onClick={onCancel}>
+          Cancel
+        </button>
       </form>
     </div>
   );
