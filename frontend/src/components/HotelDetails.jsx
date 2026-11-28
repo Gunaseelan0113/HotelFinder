@@ -3,6 +3,8 @@ import { useSelector } from 'react-redux';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 
+const BACKEND_URL = 'https://hotelfinder-l929.onrender.com';
+
 function HotelDetails() {
     const { id } = useParams();
 
@@ -30,7 +32,7 @@ function HotelDetails() {
     }
 
     const imageUrl = hotel.image
-        ? `http://localhost:5000${hotel.image}`
+        ? `${BACKEND_URL}${hotel.image}`
         : null;
 
     const latitude = Number(hotel.latitude);
@@ -78,6 +80,10 @@ function HotelDetails() {
                     src={imageUrl}
                     alt={hotel.title}
                     className="hotel-image"
+                    onError={(e) => {
+                        e.currentTarget.src =
+                            'https://placehold.co/600x400?text=Image+Not+Available';
+                    }}
                 />
             )}
 
